@@ -1,0 +1,15 @@
+{
+  "name": "Choo-Choo Train Coloring Book",
+  "short_name": "Train Coloring",
+  "description": "A child-friendly train coloring app with train engines and carts.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#E0F6FF",
+  "theme_color": "#FF6B6B",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

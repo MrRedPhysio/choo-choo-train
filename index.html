@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚂 Train Outline Coloring Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+:root{--red:#ff6b6b;--teal:#4ecdc4;--yellow:#ffd93d;--purple:#a78bfa;--green:#34d399;--blue:#60a5fa;--ink:#222}
+body{font-family:'Nunito','Comic Sans MS',cursive,sans-serif;min-height:100vh;background:linear-gradient(180deg,#8bd7ff 0%,#e9f9ff 35%,#fff7dc 70%,#a8ec9d 100%);overflow-x:hidden}
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.85;animation:cloud linear infinite;box-shadow:30px -18px 0 12px #fff,70px -5px 0 8px #fff}
+.c1{width:120px;height:38px;top:7%;left:-180px;animation-duration:28s}.c2{width:90px;height:30px;top:19%;left:-150px;animation-duration:36s;animation-delay:8s}.c3{width:150px;height:45px;top:12%;left:-220px;animation-duration:42s;animation-delay:16s}
+@keyframes cloud{to{transform:translateX(calc(100vw + 300px))}}
+.header{position:relative;z-index:2;text-align:center;padding:22px 14px;background:linear-gradient(90deg,var(--red),#fb923c,var(--yellow),var(--green),var(--blue),var(--purple));background-size:400% 400%;animation:rainbow 7s ease infinite;box-shadow:0 6px 22px rgba(0,0,0,.15)}
+@keyframes rainbow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+h1{font-family:'Fredoka One',cursive;color:#fff;font-size:clamp(1.8rem,5vw,3rem);text-shadow:3px 3px 0 rgba(0,0,0,.2);animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-7px)}}
+.subtitle{color:#fff;font-weight:900;font-size:1.1rem;text-shadow:1px 1px 2px rgba(0,0,0,.22)}
+.wrap{position:relative;z-index:1;max-width:1450px;margin:auto;padding:20px;display:grid;grid-template-columns:1fr 340px;gap:22px}
+.gallery{grid-column:1/-1;background:rgba(255,255,255,.95);border:5px solid #fff;border-radius:28px;padding:18px;box-shadow:0 14px 45px rgba(0,0,0,.1)}
+.gallery h2{font-family:'Fredoka One';color:var(--red);text-align:center;margin-bottom:12px}
+.scroller{display:flex;gap:18px;overflow-x:auto;padding:10px 4px}
+.card{min-width:190px;height:148px;border:5px solid #e6e6e6;border-radius:22px;background:#fff;position:relative;cursor:pointer;transition:.25s;box-shadow:0 5px 14px rgba(0,0,0,.07);overflow:hidden}
+.card:hover{transform:translateY(-5px) scale(1.04);border-color:var(--teal)}
+.card.active{border-color:var(--red);box-shadow:0 0 0 5px rgba(255,107,107,.18);transform:scale(1.03)}
+.card canvas{width:100%;height:112px;display:block}
+.label{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.72);color:#fff;text-align:center;font-weight:900;padding:6px;font-size:.92rem}
+.badge{position:absolute;top:8px;right:8px;background:var(--yellow);font-size:.72rem;font-weight:900;border-radius:999px;padding:3px 8px;color:#333}
+.canvasBox{background:#fff;border:6px solid #fff;border-radius:30px;padding:22px;box-shadow:0 14px 45px rgba(0,0,0,.12)}
+.canvasWrap{background:#fff;border:6px dashed #ddd;border-radius:20px;overflow:hidden;position:relative}
+.canvasWrap.fill{border-color:var(--green);border-style:solid}
+#canvas{display:block;width:100%;max-width:800px;height:auto;touch-action:none;cursor:crosshair}
+.status{margin-top:14px;background:#f6f7f8;border:2px solid #e5e7eb;border-radius:15px;padding:12px 16px;font-weight:900;color:#555;display:flex;justify-content:space-between;gap:10px}
+.tools{display:flex;flex-direction:column;gap:18px}
+.panel{background:rgba(255,255,255,.96);border:5px solid #fff;border-radius:26px;padding:19px;box-shadow:0 10px 35px rgba(0,0,0,.08)}
+.panel h3{font-family:'Fredoka One';font-size:1.14rem;color:#444;margin-bottom:14px;border-bottom:3px dashed #eee;padding-bottom:9px}
+.colors{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.color{height:54px;border-radius:16px;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.16);cursor:pointer;transition:.2s;position:relative}
+.color:hover{transform:scale(1.15) rotate(5deg)}
+.color.active{border-color:#222;transform:scale(1.08)}
+.color.active:after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.35rem;font-weight:900;text-shadow:1px 1px 3px #000}
+.color.light.active:after{color:#222;text-shadow:none}
+.sizes{display:flex;justify-content:space-between}
+.size{width:64px;height:58px;border-radius:15px;border:3px solid transparent;background:#f5f7fa;cursor:pointer;display:grid;place-items:center;position:relative}
+.size.active{border-color:var(--teal);background:#dcfffb;transform:scale(1.08)}
+.dot{background:#333;border-radius:50%}.size span{position:absolute;bottom:-4px;background:#fff;border:1px solid #eee;border-radius:8px;font-size:.63rem;font-weight:900;padding:1px 6px;color:#777}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font-family:inherit}
+.btn{border:0;border-radius:17px;padding:13px 8px;font-weight:900;color:#fff;cursor:pointer;transition:.2s;font-size:.93rem}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.15)}
+.fillBtn{background:linear-gradient(135deg,#a7f3d0,#10b981);color:#064e3b}.fillBtn.active{background:linear-gradient(135deg,#34d399,#047857);color:#fff}
+.undo{background:linear-gradient(135deg,#cbd5e1,#64748b)}.clear{background:linear-gradient(135deg,#fda4af,#e11d48)}.save{background:linear-gradient(135deg,#86efac,#22c55e);grid-column:1/-1}.whistle{background:linear-gradient(135deg,#fde047,#eab308);color:#713f12;grid-column:1/-1}
+.stickers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sticker{font-size:1.8rem;border:3px solid transparent;background:#f8fafc;border-radius:15px;padding:8px;cursor:pointer}.sticker:hover{transform:scale(1.15);border-color:var(--yellow);background:#fff7d6}
+.spark{position:fixed;pointer-events:none;z-index:99;font-size:22px;animation:spark .7s ease-out forwards}@keyframes spark{from{transform:scale(0);opacity:1}to{transform:scale(1.6) translateY(-80px);opacity:0}}
+.confetti{position:fixed;z-index:99;top:-10px;pointer-events:none;animation:fall 3s ease-out forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);z-index:90;font-family:'Fredoka One';font-size:clamp(2rem,7vw,4rem);color:var(--yellow);text-shadow:4px 4px 0 rgba(0,0,0,.22);opacity:0;transition:.25s;text-align:center}.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media(max-width:950px){.wrap{grid-template-columns:1fr}.tools{grid-row:auto}.card{min-width:160px}.status{flex-direction:column}}
+</style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF6B6B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Train Coloring">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<div class="bg"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>
+<header class="header"><h1>🚂 Choo-Choo Train Coloring Studio 🚃</h1><div class="subtitle">Pick a friendly train outline, then colour, fill, decorate and save it!</div></header>
+<main class="wrap">
+<section class="gallery"><h2>🖼️ Choose a train or cart</h2><div class="scroller" id="gallery"></div></section>
+<section class="canvasBox">
+<div class="canvasWrap" id="canvasWrap"><canvas id="canvas" width="800" height="600"></canvas></div>
+<div class="status"><div id="mode">🖌️ Brush Mode</div><div id="info">Ready to colour! 🎨</div></div>
+</section>
+<aside class="tools">
+<div class="panel"><h3>🎨 Colours</h3><div class="colors" id="colors"></div></div>
+<div class="panel"><h3>✏️ Brush size</h3><div class="sizes">
+<button class="size" data-size="5"><div class="dot" style="width:8px;height:8px"></div><span>Tiny</span></button>
+<button class="size active" data-size="15"><div class="dot" style="width:18px;height:18px"></div><span>Small</span></button>
+<button class="size" data-size="30"><div class="dot" style="width:30px;height:30px"></div><span>Big</span></button>
+<button class="size" data-size="55"><div class="dot" style="width:43px;height:43px"></div><span>Huge</span></button>
+</div></div>
+<div class="panel"><h3>🛠️ Tools</h3><div class="actions">
+<button class="btn fillBtn" id="fillBtn">🪄<br>Magic fill</button>
+<button class="btn undo" id="undoBtn">↩️<br>Undo</button>
+<button class="btn clear" id="clearBtn">🧹<br>Clear</button>
+<button class="btn whistle" id="whistleBtn">📢<br>Whistle</button>
+<button class="btn save" id="saveBtn">💾<br>Save picture</button>
+</div></div>
+<div class="panel"><h3>⭐ Stickers</h3><div class="stickers">
+<button class="sticker" data-sticker="⭐">⭐</button><button class="sticker" data-sticker="🌟">🌟</button><button class="sticker" data-sticker="❤️">❤️</button><button class="sticker" data-sticker="🌈">🌈</button>
+<button class="sticker" data-sticker="🎉">🎉</button><button class="sticker" data-sticker="☀️">☀️</button><button class="sticker" data-sticker="🌸">🌸</button><button class="sticker" data-sticker="🦋">🦋</button>
+</div></div>
+</aside>
+</main>
+<div class="toast" id="toast">Amazing!</div>
+<script>
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+let current=0,color='#ff3b30',size=15,drawing=false,fillMode=false,stickerMode=false,sticker='⭐',history=[],step=-1,audioCtx=null;
+const palette=[['#ff3b30','Red'],['#ff9500','Orange'],['#ffd60a','Yellow',1],['#34c759','Green'],['#00c7be','Teal'],['#007aff','Blue'],['#5856d6','Purple'],['#ff2d55','Pink'],['#8b4513','Brown'],['#c0c0c0','Silver',1],['#ffffff','White',1],['#111111','Black']];
+function setupTrain(g,w,h){g.clearRect(0,0,w,h);g.fillStyle='#fff';g.fillRect(0,0,w,h);g.save();g.translate(w/2,h/2);const s=Math.min(w/860,h/600);g.scale(s,s);g.translate(-430,-300);drawTrack(g);TRAINS[current].draw(g);g.restore();}
+function line(g,width=7){g.strokeStyle='#222';g.lineWidth=width;g.lineCap='round';g.lineJoin='round';}
+function drawTrack(g){line(g,6);g.beginPath();g.moveTo(70,505);g.lineTo(790,505);g.moveTo(95,530);g.lineTo(765,530);for(let x=105;x<760;x+=55){g.moveTo(x,500);g.lineTo(x+24,535)}g.stroke();}
+function wheel(g,x,y,r){line(g,6);g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.stroke();g.beginPath();g.arc(x,y,r*.35,0,Math.PI*2);g.stroke();for(let a=0;a<Math.PI*2;a+=Math.PI/2){g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*r*.82,y+Math.sin(a)*r*.82);g.stroke();}}
+function rounded(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath();g.stroke();}
+function face(g,x,y){line(g,5);g.beginPath();g.arc(x,y,48,0,Math.PI*2);g.stroke();g.beginPath();g.arc(x-17,y-10,5,0,Math.PI*2);g.arc(x+17,y-10,5,0,Math.PI*2);g.stroke();g.beginPath();g.arc(x,y+10,22,.15*Math.PI,.85*Math.PI);g.stroke();}
+const TRAINS=[
+{name:'Happy Steam Engine',badge:'😊 Easy',draw(g){line(g);rounded(g,160,260,310,150,35);rounded(g,470,190,150,220,12);g.beginPath();g.rect(505,225,75,60);g.moveTo(188,260);g.lineTo(210,190);g.lineTo(310,190);g.lineTo(335,260);g.moveTo(235,190);g.lineTo(235,145);g.lineTo(295,145);g.lineTo(295,190);g.moveTo(185,155);g.bezierCurveTo(155,115,220,95,190,60);g.moveTo(230,140);g.bezierCurveTo(210,100,285,95,260,55);g.stroke();face(g,125,330);wheel(g,235,430,40);wheel(g,365,430,40);wheel(g,545,430,40);}},
+{name:'Cute Diesel Engine',badge:'🚆 Easy',draw(g){line(g);rounded(g,130,230,560,185,28);g.beginPath();g.moveTo(155,230);g.lineTo(230,165);g.lineTo(620,165);g.lineTo(675,230);g.moveTo(245,190);g.lineTo(330,190);g.lineTo(330,250);g.lineTo(205,250);g.closePath();g.moveTo(365,190);g.lineTo(475,190);g.lineTo(475,250);g.lineTo(365,250);g.closePath();g.moveTo(510,190);g.lineTo(600,190);g.lineTo(650,250);g.lineTo(510,250);g.closePath();g.moveTo(180,350);g.lineTo(650,350);g.stroke();face(g,105,315);wheel(g,235,435,34);wheel(g,365,435,34);wheel(g,520,435,34);wheel(g,640,435,34);}},
+{name:'Smiling Bullet Train',badge:'🚄 Smooth',draw(g){line(g);g.beginPath();g.moveTo(115,335);g.bezierCurveTo(180,235,320,190,610,205);g.bezierCurveTo(730,215,780,280,745,360);g.bezierCurveTo(590,420,270,430,115,335);g.closePath();g.stroke();g.beginPath();g.moveTo(210,280);g.lineTo(325,250);g.lineTo(325,310);g.lineTo(190,315);g.closePath();g.moveTo(360,250);g.lineTo(470,248);g.lineTo(470,312);g.lineTo(360,312);g.closePath();g.moveTo(505,252);g.lineTo(615,260);g.lineTo(650,318);g.lineTo(505,315);g.closePath();g.stroke();face(g,150,332);wheel(g,285,430,24);wheel(g,450,430,24);wheel(g,615,430,24);}},
+{name:'Passenger Carriage',badge:'🚃 Cart',draw(g){line(g);rounded(g,110,205,620,210,24);g.beginPath();for(let x=155;x<=590;x+=105){rounded(g,x,245,75,70,12)}g.moveTo(130,350);g.lineTo(715,350);g.moveTo(75,310);g.lineTo(110,310);g.moveTo(730,310);g.lineTo(770,310);g.stroke();wheel(g,205,440,32);wheel(g,325,440,32);wheel(g,520,440,32);wheel(g,640,440,32);}},
+{name:'Red Caboose Van',badge:'🏠 Cart',draw(g){line(g);rounded(g,160,245,520,170,22);g.beginPath();g.moveTo(235,245);g.lineTo(270,175);g.lineTo(570,175);g.lineTo(615,245);g.moveTo(315,175);g.lineTo(340,125);g.lineTo(510,125);g.lineTo(540,175);g.moveTo(325,265);g.lineTo(405,265);g.lineTo(405,345);g.lineTo(325,345);g.closePath();g.moveTo(450,265);g.lineTo(550,265);g.lineTo(550,330);g.lineTo(450,330);g.closePath();g.stroke();wheel(g,260,440,36);wheel(g,405,440,36);wheel(g,575,440,36);}},
+{name:'Open Coal Cart',badge:'⛏️ Cart',draw(g){line(g);g.beginPath();g.moveTo(145,250);g.lineTo(680,250);g.lineTo(625,415);g.lineTo(200,415);g.closePath();g.moveTo(190,290);g.lineTo(640,290);g.moveTo(230,250);g.lineTo(250,415);g.moveTo(350,250);g.lineTo(355,415);g.moveTo(470,250);g.lineTo(460,415);g.moveTo(590,250);g.lineTo(560,415);g.stroke();g.beginPath();for(let x=210;x<620;x+=50){g.arc(x,230+Math.sin(x)*18,24,Math.PI,0)}g.stroke();wheel(g,260,445,34);wheel(g,410,445,34);wheel(g,565,445,34);}},
+{name:'Round Tanker Wagon',badge:'💧 Cart',draw(g){line(g);g.beginPath();g.ellipse(420,320,260,105,0,0,Math.PI*2);g.stroke();g.beginPath();g.ellipse(185,320,45,105,0,0,Math.PI*2);g.moveTo(185,215);g.lineTo(655,215);g.moveTo(185,425);g.lineTo(655,425);g.moveTo(360,205);g.lineTo(480,205);g.lineTo(500,165);g.lineTo(340,165);g.closePath();g.moveTo(165,405);g.lineTo(700,405);g.stroke();wheel(g,260,445,34);wheel(g,410,445,34);wheel(g,565,445,34);}},
+{name:'Box Freight Wagon',badge:'📦 Cart',draw(g){line(g);rounded(g,145,220,565,195,18);g.beginPath();g.moveTo(185,220);g.lineTo(185,415);g.moveTo(325,220);g.lineTo(325,415);g.moveTo(465,220);g.lineTo(465,415);g.moveTo(605,220);g.lineTo(605,415);g.moveTo(145,285);g.lineTo(710,285);g.moveTo(145,350);g.lineTo(710,350);g.stroke();wheel(g,250,445,32);wheel(g,390,445,32);wheel(g,550,445,32);wheel(g,670,445,32);}},
+{name:'City Tram',badge:'🚋 Town',draw(g){line(g);rounded(g,145,205,550,220,34);g.beginPath();g.moveTo(225,205);g.lineTo(250,145);g.lineTo(590,145);g.lineTo(625,205);g.moveTo(320,145);g.lineTo(300,90);g.lineTo(515,90);g.lineTo(495,145);for(let x=185;x<600;x+=95){rounded(g,x,245,65,85,12)}g.moveTo(150,355);g.lineTo(690,355);g.stroke();wheel(g,250,450,30);wheel(g,385,450,30);wheel(g,535,450,30);wheel(g,650,450,30);}},
+{name:'Underground Train',badge:'🚇 Metro',draw(g){line(g);rounded(g,130,200,600,230,42);g.beginPath();g.moveTo(170,290);g.lineTo(690,290);for(let x=185;x<=560;x+=95){rounded(g,x,225,70,52,10)}rounded(g,330,315,90,90,12);rounded(g,455,315,90,90,12);face(g,105,315);g.stroke();wheel(g,245,450,26);wheel(g,395,450,26);wheel(g,550,450,26);wheel(g,680,450,26);}},
+{name:'Mountain Engine',badge:'⛰️ Engine',draw(g){line(g);g.beginPath();g.moveTo(130,390);g.lineTo(130,255);g.quadraticCurveTo(170,190,240,210);g.lineTo(360,210);g.quadraticCurveTo(420,210,420,270);g.lineTo(420,390);g.lineTo(130,390);g.stroke();rounded(g,420,180,170,210,18);g.beginPath();g.moveTo(455,220);g.lineTo(555,220);g.lineTo(555,290);g.lineTo(455,290);g.closePath();g.moveTo(175,210);g.lineTo(175,145);g.lineTo(245,145);g.lineTo(245,210);g.moveTo(205,145);g.bezierCurveTo(170,95,265,95,225,55);g.stroke();face(g,100,320);wheel(g,210,430,42);wheel(g,340,430,42);wheel(g,510,430,38);}},
+{name:'Tiny Toy Train Set',badge:'🧸 Easy',draw(g){line(g);rounded(g,115,285,220,115,22);g.beginPath();g.moveTo(165,285);g.lineTo(190,230);g.lineTo(270,230);g.lineTo(300,285);g.moveTo(220,230);g.lineTo(220,190);g.lineTo(260,190);g.lineTo(260,230);g.stroke();face(g,90,335);wheel(g,180,420,28);wheel(g,270,420,28);rounded(g,380,300,155,95,18);g.beginPath();g.moveTo(410,322);g.lineTo(505,322);g.lineTo(505,365);g.lineTo(410,365);g.closePath();g.stroke();wheel(g,420,420,25);wheel(g,500,420,25);rounded(g,580,300,155,95,18);g.beginPath();g.moveTo(610,322);g.lineTo(705,322);g.lineTo(705,365);g.lineTo(610,365);g.closePath();g.stroke();wheel(g,620,420,25);wheel(g,700,420,25);}}
+];
+function initGallery(){const gal=document.getElementById('gallery');TRAINS.forEach((t,i)=>{const div=document.createElement('div');div.className='card'+(i===0?' active':'');div.innerHTML=`<canvas width="220" height="118"></canvas><div class="badge">${t.badge}</div><div class="label">${t.name}</div>`;div.onclick=()=>select(i);gal.appendChild(div);const c=div.querySelector('canvas'),g=c.getContext('2d');const old=current;current=i;setupTrain(g,c.width,c.height);current=old;});}
+function initColors(){const box=document.getElementById('colors');palette.forEach((p,i)=>{let b=document.createElement('button');b.className='color'+(i===0?' active':'')+(p[2]?' light':'');b.style.background=p[0];b.title=p[1];b.onclick=(ev)=>{color=p[0];stickerMode=false;document.querySelectorAll('.color').forEach(x=>x.classList.remove('active'));b.classList.add('active');status('Colour: '+p[1]+' 🎨');spark(ev.clientX,ev.clientY)};box.appendChild(b);});}
+function select(i){current=i;document.querySelectorAll('.card').forEach((c,n)=>c.classList.toggle('active',n===i));ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);setupTrain(ctx,canvas.width,canvas.height);history=[];step=-1;saveState();status('Loaded: '+TRAINS[i].name+' 🚂');confetti(12);}
+function pos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
+function down(e){const p=pos(e);if(stickerMode){ctx.font='46px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(sticker,p.x,p.y);saveState();spark(e.clientX,e.clientY);status('Sticker added! '+sticker);return}if(fillMode){flood(Math.floor(p.x),Math.floor(p.y),color);saveState();spark(e.clientX,e.clientY);status('Magic fill! ✨');return}drawing=true;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.strokeStyle=color;ctx.lineWidth=size;ctx.lineCap='round';ctx.lineJoin='round';pop();}
+function move(e){if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();if(Math.random()>.94)spark(e.clientX,e.clientY)}
+function up(){if(drawing){drawing=false;ctx.closePath();saveState();}}
+canvas.addEventListener('mousedown',down);canvas.addEventListener('mousemove',move);canvas.addEventListener('mouseup',up);canvas.addEventListener('mouseleave',up);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();down(e.touches[0])},{passive:false});canvas.addEventListener('touchmove',e=>{e.preventDefault();move(e.touches[0])},{passive:false});canvas.addEventListener('touchend',up);
+document.querySelectorAll('.size').forEach(b=>b.onclick=()=>{document.querySelectorAll('.size').forEach(x=>x.classList.remove('active'));b.classList.add('active');size=+b.dataset.size;status('Brush size changed ✏️')});
+document.querySelectorAll('.sticker').forEach(b=>b.onclick=()=>{sticker=b.dataset.sticker;stickerMode=true;fillMode=false;document.getElementById('fillBtn').classList.remove('active');document.getElementById('canvasWrap').classList.remove('fill');document.getElementById('mode').textContent='⭐ Sticker Mode';status('Click the picture to place '+sticker)});
+document.getElementById('fillBtn').onclick=()=>{fillMode=!fillMode;stickerMode=false;document.getElementById('fillBtn').classList.toggle('active',fillMode);document.getElementById('canvasWrap').classList.toggle('fill',fillMode);document.getElementById('mode').textContent=fillMode?'🪄 Magic Fill':'🖌️ Brush Mode';status(fillMode?'Click an area to fill it!':'Brush mode is back!')};
+document.getElementById('undoBtn').onclick=undo;document.getElementById('clearBtn').onclick=()=>{if(confirm('Clear this train and start again?'))select(current)};document.getElementById('saveBtn').onclick=()=>{const a=document.createElement('a');a.download='my-train-colouring.png';a.href=canvas.toDataURL();a.click();celebrate('Saved! 💾')};document.getElementById('whistleBtn').onclick=whistle;
+function saveState(){step++;if(step<history.length)history.length=step;history.push(canvas.toDataURL());if(history.length>35){history.shift();step--}}
+function undo(){if(step>0){step--;let img=new Image();img.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0)};img.src=history[step];status('Undo! ↩️')}else status('Nothing to undo yet')}
+function status(t){document.getElementById('info').textContent=t}
+function hex(h){let m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h);return{r:parseInt(m[1],16),g:parseInt(m[2],16),b:parseInt(m[3],16)}}
+function flood(x,y,fc){const img=ctx.getImageData(0,0,canvas.width,canvas.height),d=img.data,w=img.width,h=img.height,base=(y*w+x)*4,sr=d[base],sg=d[base+1],sb=d[base+2],sa=d[base+3],f=hex(fc),tol=32,stack=[[x,y]];if(sr===f.r&&sg===f.g&&sb===f.b)return;while(stack.length){let [cx,cy]=stack.pop();if(cx<0||cy<0||cx>=w||cy>=h)continue;let i=(cy*w+cx)*4;if(Math.abs(d[i]-sr)>tol||Math.abs(d[i+1]-sg)>tol||Math.abs(d[i+2]-sb)>tol||Math.abs(d[i+3]-sa)>tol)continue;if(d[i]===f.r&&d[i+1]===f.g&&d[i+2]===f.b)continue;d[i]=f.r;d[i+1]=f.g;d[i+2]=f.b;d[i+3]=255;stack.push([cx+1,cy],[cx-1,cy],[cx,cy+1],[cx,cy-1]);}ctx.putImageData(img,0,0)}
+function spark(x,y){['✨','⭐','💫','🎨'].forEach((e,i)=>{let s=document.createElement('div');s.className='spark';s.textContent=e;s.style.left=(x+(Math.random()-.5)*70)+'px';s.style.top=(y+(Math.random()-.5)*70)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),750)})}
+function confetti(n=30){const cs=['#ff6b6b','#4ecdc4','#ffd93d','#a78bfa','#34d399','#60a5fa'];for(let i=0;i<n;i++){let p=document.createElement('div');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.width=p.style.height=(8+Math.random()*10)+'px';p.style.background=cs[Math.floor(Math.random()*cs.length)];p.style.borderRadius=Math.random()>.5?'50%':'2px';p.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3500)}}
+function celebrate(t){document.getElementById('toast').textContent=t;document.getElementById('toast').classList.add('show');confetti(45);setTimeout(()=>document.getElementById('toast').classList.remove('show'),1800)}
+function initAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)()}
+function pop(){if(!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=700;o.type='sine';g.gain.value=.025;o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.09);o.stop(audioCtx.currentTime+.1)}
+function whistle(){initAudio();let now=audioCtx.currentTime;[650,520,380].forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.type='sawtooth';o.frequency.setValueAtTime(f,now+i*.22);o.frequency.exponentialRampToValueAtTime(f*.7,now+i*.22+.28);g.gain.setValueAtTime(.12,now+i*.22);g.gain.exponentialRampToValueAtTime(.001,now+i*.22+.34);o.start(now+i*.22);o.stop(now+i*.22+.36)});status('Choo-choo! 🚂');confetti(25)}
+document.body.addEventListener('click',initAudio,{once:true});initGallery();initColors();select(0);
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => console.log('Service worker registration failed:', err));
+  });
+}
+</script>
+</body>
+</html>
